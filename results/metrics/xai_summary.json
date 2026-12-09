@@ -1,0 +1,118 @@
+{
+  "TreeSHAP_Time_ms_Total": 1259.0759999875445,
+  "TreeSHAP_Time_ms_Per_Sample": 0.6295379999937722,
+  "LIME_Time_ms_Per_Sample": 1014.4364499938092,
+  "Surrogate_Decision_Rules": "|--- Overstrain_Index <= 10998.50\n|   |--- Mechanical_Power_W <= 8963.87\n|   |   |--- Mechanical_Power_W <= 3537.04\n|   |   |   |--- class: 1\n|   |   |--- Mechanical_Power_W >  3537.04\n|   |   |   |--- Thermal_Ratio <= 1.03\n|   |   |   |   |--- class: 0\n|   |   |   |--- Thermal_Ratio >  1.03\n|   |   |   |   |--- class: 0\n|   |--- Mechanical_Power_W >  8963.87\n|   |   |--- class: 1\n|--- Overstrain_Index >  10998.50\n|   |--- Type_encoded <= 0.50\n|   |   |--- class: 1\n|   |--- Type_encoded >  0.50\n|   |   |--- class: 0\n",
+  "Actionable_Operator_Guidelines": [
+    "1. [THERMAL CRITICALITY]: If Process_temperature_K - Air_temperature_K (\u0394T) < 8.6 K and Rotational Speed < 1380 RPM -> IMMEDIATE HEAT DISSIPATION FAULT (HDF) ALARM. Action: Inspect cooling jacket and lubrication flow.",
+    "2. [KINEMATIC OVERSTRAIN]: If Torque_Nm * Tool_wear_min (Overstrain Index) > 11,000 min*Nm -> OVERSTRAIN CRITICAL WARNING (OSF). Action: Disengage tool feed; replace spindle cutting insert.",
+    "3. [ELECTROMECHANICAL POWER]: If Mechanical_Power_W < 3,500 W or Mechanical_Power_W > 9,000 W -> POWER FAILURE RISK (PWF). Action: Check electrical supply, inverter phase balance, and spindle drive belt tension.",
+    "4. [CUMULATIVE TOOL DEGRADATION]: If Tool_wear_min > 200 min with rising Torque_Nm > 55 Nm -> TOOL WEAR FAILURE IMMINENT (TWF). Action: Schedule preventative tooling replacement."
+  ],
+  "LIME_Instance_Rules": {
+    "HDF": [
+      [
+        "Rotational_speed_rpm <= -0.65",
+        0.04943665369331063
+      ],
+      [
+        "Temp_Diff_K <= -0.70",
+        0.029841407173583898
+      ],
+      [
+        "Torque_Nm > 0.68",
+        0.022432182089406727
+      ],
+      [
+        "Thermal_Ratio <= -0.76",
+        0.01873450210496825
+      ],
+      [
+        "-0.86 < Tool_wear_min <= -0.01",
+        -0.01649089875108305
+      ],
+      [
+        "Air_temperature_K > 0.75",
+        0.013544944612642757
+      ]
+    ],
+    "PWF": [
+      [
+        "Rotational_speed_rpm > 0.41",
+        -0.012672815047963183
+      ],
+      [
+        "-0.01 < Tool_wear_min <= 0.87",
+        -0.012348574790367073
+      ],
+      [
+        "Mechanical_Power_W <= -0.67",
+        0.011456997589846687
+      ],
+      [
+        "0.06 < Process_temperature_K <= 0.74",
+        0.008042680910632637
+      ],
+      [
+        "Thermal_Ratio > 0.98",
+        -0.006513666644610814
+      ],
+      [
+        "Temp_Diff_K > 1.00",
+        -0.00642525780422353
+      ]
+    ],
+    "OSF": [
+      [
+        "Tool_wear_min > 0.87",
+        0.045286120460705175
+      ],
+      [
+        "Rotational_speed_rpm <= -0.65",
+        0.04279429632278628
+      ],
+      [
+        "Torque_Nm > 0.68",
+        0.02177319724792742
+      ],
+      [
+        "Temp_Diff_K > 1.00",
+        -0.011088718145897711
+      ],
+      [
+        "Mechanical_Power_W > 0.68",
+        -0.007505731693903182
+      ],
+      [
+        "Type_encoded <= -0.74",
+        0.006433719391633347
+      ]
+    ],
+    "TWF": [
+      [
+        "Tool_wear_min > 0.87",
+        0.046948918540202375
+      ],
+      [
+        "Rotational_speed_rpm > 0.41",
+        -0.017254151710955384
+      ],
+      [
+        "Air_temperature_K <= -0.85",
+        -0.012778785858333617
+      ],
+      [
+        "Mechanical_Power_W <= -0.67",
+        0.01108210827906774
+      ],
+      [
+        "Torque_Nm <= -0.68",
+        -0.010845093112976658
+      ],
+      [
+        "Temp_Diff_K > 1.00",
+        -0.009633967033448546
+      ]
+    ]
+  }
+}

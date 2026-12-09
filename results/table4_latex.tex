@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Class Imbalance Mitigation Strategy Comparison for Industrial Fault Detection.}
+\label{tab:imbalance_ablation}
+\begin{tabular}{lrrrrrr}
+\hline
+Imbalance Strategy & Test Accuracy & Minority Recall & Minority Precision & Macro F1 & PR AUC & ROC AUC \\
+\hline
+Unmitigated (No Weighting / Raw Loss) & 0.9910 & 0.7941 & 0.9310 & 0.9262 & 0.8953 & 0.9823 \\
+Cost-Sensitive Loss Weighting (scale pos weight) & 0.9835 & 0.8235 & 0.7273 & 0.8819 & 0.8773 & 0.9768 \\
+Synthetic Oversampling (SMOTE k=5) & 0.9740 & 0.8235 & 0.5833 & 0.8347 & 0.8583 & 0.9783 \\
+\hline
+\end{tabular}
+\end{table}

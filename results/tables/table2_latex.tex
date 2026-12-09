@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Feature Efficiency and Subset Ablation Benchmark on Champion Ensemble Model.}
+\label{tab:feature_ablation}
+\begin{tabular}{lrrrrrrr}
+\hline
+Feature Subset & Num Features & Feature Reduction Pct & Test F1 Macro & Test Recall & Test PR AUC & Inference Latency ms per 1k & Latency Speedup Pct \\
+\hline
+S full & 10 & 0.0000 & 0.8919 & 0.8382 & 0.8865 & 8.8822 & 0.0000 \\
+S top8 & 8 & 20.0000 & 0.8976 & 0.8676 & 0.8774 & 6.0364 & 32.0394 \\
+S top6 & 6 & 40.0000 & 0.9018 & 0.8824 & 0.8846 & 7.5248 & 15.2818 \\
+S top4 & 4 & 60.0000 & 0.6663 & 0.5735 & 0.5596 & 5.1964 & 41.4965 \\
+\hline
+\end{tabular}
+\end{table}

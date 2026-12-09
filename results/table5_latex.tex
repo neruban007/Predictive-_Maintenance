@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering
+\caption{Ablation Analysis of Physics-Informed Feature Engineering on Fault Detection and Diagnosis.}
+\label{tab:physics_ablation}
+\begin{tabular}{lrrrrrrrrrr}
+\hline
+Configuration & Num Features & Overall Macro F1 & Overall Recall & Overall Precision & Overall PR AUC & Recall HDF & Recall PWF & Recall OSF & Recall TWF & Recall RNF \\
+\hline
+Raw Sensors Only (6 Features) & 6 & 0.8260 & 0.8235 & 0.5600 & 0.8062 & 0.9310 & 0.9231 & 1.0000 & 0.3000 & 0.0000 \\
+Raw + Physics-Engineered (10 Features) & 10 & 0.9008 & 0.8382 & 0.7808 & 0.8873 & 1.0000 & 1.0000 & 1.0000 & 0.1000 & 0.0000 \\
+\hline
+\end{tabular}
+\end{table}

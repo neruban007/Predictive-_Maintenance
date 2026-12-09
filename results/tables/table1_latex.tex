@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark Comparison of Baseline Classifiers and Proposed Ensemble Architectures on AI4I 2020 Dataset.}
+\label{tab:binary_benchmark}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Model & CV F1 Macro Mean & Test Accuracy & Test Precision & Test Recall & Test F1 Macro & Test PR AUC & Test ROC AUC & Inference Latency ms per 1k \\
+\hline
+LightGBM & 0.9009 & 0.9875 & 0.7945 & 0.8529 & 0.9081 & 0.9012 & 0.9841 & 21.4146 \\
+CatBoost & 0.8889 & 0.9870 & 0.7692 & 0.8824 & 0.9076 & 0.8786 & 0.9795 & 4.4545 \\
+XGBoost & 0.8964 & 0.9865 & 0.7808 & 0.8382 & 0.9008 & 0.8873 & 0.9827 & 6.1660 \\
+Random Forest & 0.9002 & 0.9835 & 0.7160 & 0.8529 & 0.8850 & 0.8702 & 0.9825 & 54.8668 \\
+Extra Trees & 0.8606 & 0.9805 & 0.6883 & 0.7794 & 0.8605 & 0.8082 & 0.9761 & 67.7557 \\
+Multi-Layer Perceptron & 0.8334 & 0.9830 & 0.8269 & 0.6324 & 0.8540 & 0.7726 & 0.9778 & 2.0937 \\
+Proposed Stacking Ensemble & 0.7844 & 0.9560 & 0.4296 & 0.8971 & 0.7789 & 0.8811 & 0.9859 & 66.2701 \\
+K-Nearest Neighbors & 0.7214 & 0.9755 & 0.8276 & 0.3529 & 0.7411 & 0.6019 & 0.8834 & 67.3721 \\
+AdaBoost & 0.7635 & 0.9420 & 0.3588 & 0.8971 & 0.7409 & 0.7429 & 0.9592 & 39.8244 \\
+Decision Tree (CART) & 0.7610 & 0.9445 & 0.3595 & 0.8088 & 0.7342 & 0.7227 & 0.8953 & 0.3589 \\
+Support Vector Machine & 0.7111 & 0.9280 & 0.3119 & 0.9265 & 0.7140 & 0.6570 & 0.9720 & 453.1137 \\
+Logistic Regression & 0.5931 & 0.8580 & 0.1786 & 0.8824 & 0.6090 & 0.4338 & 0.9394 & 0.3085 \\
+\hline
+\end{tabular}
+\end{table}
